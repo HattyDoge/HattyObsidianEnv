@@ -1,0 +1,9 @@
+{
+  "id": "callout-sidebar",
+  "name": "Callout Sidebar",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "A vertical list of buttons in the sidebar that insert callouts, including the ones defined by your theme and CSS snippets.",
+  "author": "",
+  "isDesktopOnly": false
+}

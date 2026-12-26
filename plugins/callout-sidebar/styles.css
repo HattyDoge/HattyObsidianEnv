@@ -1,0 +1,15 @@
+.csb-view { display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
+.csb-view .csb-button {
+  display: flex; align-items: center; justify-content: flex-start; gap: 8px;
+  width: 100%; flex-shrink: 0; cursor: pointer;
+}
+.csb-view .csb-button:hover { background: color-mix(in srgb, var(--csb-color) 18%, transparent); }
+.csb-icon { display: inline-flex; color: var(--csb-color); }
+.csb-icon svg { width: var(--icon-size); height: var(--icon-size); }
+.csb-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.csb-icons-only { align-items: center; }
+.csb-view.csb-icons-only .csb-button { width: auto; justify-content: center; }
+.csb-icons-only .csb-label { display: none; }
+.csb-setting-icon { margin-right: 8px; vertical-align: middle; }
+.csb-empty { color: var(--text-muted); }
+.csb-probe { position: absolute; visibility: hidden; pointer-events: none; width: 0; height: 0; overflow: hidden; }
