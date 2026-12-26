@@ -1,0 +1,382 @@
+/* =====================================================================
+   LANTERNA - a calm dark/light study theme
+   1. Knobs      2. Dark palette   3. Light palette   4. Shared variables
+   5. Headings   6. Bold / italic  7. Links, lists    8. Code
+   9. Callouts  10. Tables, images, maths            11. Editor comfort
+  12. Old <span> colours           13. PDF export
+   ===================================================================== */
+
+/* ---------- 1. KNOBS: the values you are most likely to change ------- */
+body {
+  --lan-line-chars: 38;            /* line length, in multiples of font size (38 = ~75 characters) */
+  --lan-line-height: 1.65;
+  --lan-h1-align: center;
+  --lan-heading-align: left;       /* H2-H6: use "center" for HattyTheme's look */
+  --lan-heading-font: 'Inter', 'Source Sans 3', 'Nimbus Sans', 'Noto Sans', sans-serif;
+  --lan-image-dim: 0.88;           /* dark mode only; 1 = do not dim images */
+  --lan-callout-bg: 0.13;          /* callout background strength: 0 = none, 0.25 = strong */
+
+  /* Used only where Settings > Appearance > Font is empty */
+  --font-text-theme: 'C059', 'Source Serif 4', 'Noto Serif', Georgia, serif;
+  --font-monospace-theme: 'JetBrains Mono', 'Fira Code', 'DejaVu Sans Mono', monospace;
+}
+
+/* ---------- 2. DARK -------------------------------------------------- */
+.theme-dark {
+  --background-primary: #1d2025;
+  --background-primary-alt: #24282e;
+  --background-secondary: #181b1f;
+  --background-secondary-alt: #14161a;
+  --background-modifier-border: #363b43;
+  --background-modifier-border-hover: #484e58;
+  --background-modifier-border-focus: #626a76;
+  --background-modifier-hover: rgba(255, 255, 255, 0.06);
+  --background-modifier-form-field: #14161a;
+
+  --text-normal: #d6d3cb;
+  --text-muted: #a5a49e;
+  --text-faint: #8a8d95;
+  --text-on-accent: #14161a;
+
+  --h1-color: #f58f84;  --lan-h1-rgb: 245, 143, 132;
+  --h2-color: #86b7f2;  --lan-h2-rgb: 134, 183, 242;
+  --h3-color: #92cf8c;  --lan-h3-rgb: 146, 207, 140;
+  --h4-color: #eea56a;
+  --h5-color: #c6a6f3;
+  --h6-color: #76d1c5;
+
+  --bold-color: #f6d372;
+  --italic-color: #f2a4c6;
+
+  --link-color: #7fc6ea;
+  --lan-accent: #86b7f2;
+  --lan-accent-hover: #a5caf6;
+  --lan-active-line: rgba(255, 255, 255, 0.035);
+  --text-selection: rgba(134, 183, 242, 0.28);
+  --text-highlight-bg: rgba(246, 211, 114, 0.26);
+
+  --code-background: #15181c;
+  --code-normal: #94d6c9;
+  --code-comment: #8b919b;
+  --code-keyword: #c6a6f3;
+  --code-function: #86b7f2;
+  --code-string: #a6cf8c;
+  --code-value: #eea56a;
+  --code-property: #7fc6ea;
+  --code-tag: #f58f84;
+  --code-important: #f6d372;
+  --code-operator: #c3c0b8;
+  --code-punctuation: #a5a49e;
+
+  --color-red: #f58f84;     --color-red-rgb: 245, 143, 132;
+  --color-orange: #eea56a;  --color-orange-rgb: 238, 165, 106;
+  --color-yellow: #f6d372;  --color-yellow-rgb: 246, 211, 114;
+  --color-green: #92cf8c;   --color-green-rgb: 146, 207, 140;
+  --color-cyan: #76d1c5;    --color-cyan-rgb: 118, 209, 197;
+  --color-blue: #86b7f2;    --color-blue-rgb: 134, 183, 242;
+  --color-purple: #c6a6f3;  --color-purple-rgb: 198, 166, 243;
+  --color-pink: #f2a4c6;    --color-pink-rgb: 242, 164, 198;
+}
+
+/* ---------- 3. LIGHT ------------------------------------------------- */
+.theme-light {
+  --background-primary: #f7f3ea;
+  --background-primary-alt: #efeadd;
+  --background-secondary: #eee9dc;
+  --background-secondary-alt: #e6e0d1;
+  --background-modifier-border: #d6cfbe;
+  --background-modifier-border-hover: #c0b8a4;
+  --background-modifier-border-focus: #958d7a;
+  --background-modifier-hover: rgba(60, 45, 10, 0.07);
+  --background-modifier-form-field: #fcfaf4;
+
+  --text-normal: #303236;
+  --text-muted: #5d5c57;
+  --text-faint: #6e6b62;
+  --text-on-accent: #ffffff;
+
+  --h1-color: #b0281f;  --lan-h1-rgb: 176, 40, 31;
+  --h2-color: #1f5ca8;  --lan-h2-rgb: 31, 92, 168;
+  --h3-color: #2a6b35;  --lan-h3-rgb: 42, 107, 53;
+  --h4-color: #9a4c08;
+  --h5-color: #6a3da0;
+  --h6-color: #0b6868;
+
+  --bold-color: #8c3f00;
+  --italic-color: #a3215f;
+
+  --link-color: #0a6187;
+  --lan-accent: #1f5ca8;
+  --lan-accent-hover: #174a8a;
+  --lan-active-line: rgba(60, 45, 10, 0.04);
+  --text-selection: rgba(31, 92, 168, 0.2);
+  --text-highlight-bg: rgba(255, 205, 60, 0.5);
+
+  --code-background: #ece6d8;
+  --code-normal: #0b5f5f;
+  --code-comment: #66645c;
+  --code-keyword: #6a3da0;
+  --code-function: #1f5ca8;
+  --code-string: #2a6530;
+  --code-value: #8f4507;
+  --code-property: #0a5d81;
+  --code-tag: #a8261d;
+  --code-important: #8c3f00;
+  --code-operator: #46474a;
+  --code-punctuation: #5d5c57;
+
+  --color-red: #b0281f;     --color-red-rgb: 176, 40, 31;
+  --color-orange: #9a4c08;  --color-orange-rgb: 154, 76, 8;
+  --color-yellow: #7d5a00;  --color-yellow-rgb: 125, 90, 0;
+  --color-green: #2a6b35;   --color-green-rgb: 42, 107, 53;
+  --color-cyan: #0b6868;    --color-cyan-rgb: 11, 104, 104;
+  --color-blue: #1f5ca8;    --color-blue-rgb: 31, 92, 168;
+  --color-purple: #6a3da0;  --color-purple-rgb: 106, 61, 160;
+  --color-pink: #a3215f;    --color-pink-rgb: 163, 33, 95;
+}
+
+/* ---------- 4. SHARED VARIABLES -------------------------------------- */
+.theme-dark, .theme-light {
+  --file-line-width: calc(var(--font-text-size, 16px) * var(--lan-line-chars));
+  --line-height-normal: var(--lan-line-height);
+
+  /* Fixed on purpose: a pure-red accent on every control is tiring */
+  --interactive-accent: var(--lan-accent);
+  --interactive-accent-hover: var(--lan-accent-hover);
+  --text-accent: var(--lan-accent);
+  --text-accent-hover: var(--lan-accent-hover);
+  --caret-color: var(--bold-color);
+
+  --link-color-hover: var(--lan-accent-hover);
+  --link-external-color: var(--link-color);
+  --link-external-color-hover: var(--lan-accent-hover);
+  --link-decoration: underline;
+  --link-external-decoration: underline;
+  --link-decoration-thickness: 1px;
+
+  --h1-font: var(--lan-heading-font);  --h1-size: 1.75em; --h1-weight: 750; --h1-line-height: 1.25;
+  --h2-font: var(--lan-heading-font);  --h2-size: 1.45em; --h2-weight: 700; --h2-line-height: 1.3;
+  --h3-font: var(--lan-heading-font);  --h3-size: 1.25em; --h3-weight: 700; --h3-line-height: 1.35;
+  --h4-font: var(--lan-heading-font);  --h4-size: 1.13em; --h4-weight: 700; --h4-line-height: 1.4;
+  --h5-font: var(--lan-heading-font);  --h5-size: 1.05em; --h5-weight: 700; --h5-line-height: 1.4;
+  --h6-font: var(--lan-heading-font);  --h6-size: 0.95em; --h6-weight: 700; --h6-line-height: 1.4;
+  --inline-title-font: var(--lan-heading-font);
+  --inline-title-size: 1.3em;
+  --inline-title-weight: 600;
+  --inline-title-color: var(--text-muted);
+
+  --bold-weight: 700;
+  --code-size: 0.9em;
+  --hr-color: var(--background-modifier-border);
+  --list-marker-color: var(--h2-color);
+  --checkbox-color: var(--lan-accent);
+  --checkbox-color-hover: var(--lan-accent-hover);
+  --checkbox-marker-color: var(--background-primary);
+  --blockquote-border-color: var(--h5-color);
+  --blockquote-border-thickness: 3px;
+
+  --callout-blend-mode: normal;
+  --callout-radius: 6px;
+  --callout-padding: 0.7em 1em;
+  --callout-title-weight: 700;
+
+  --table-border-color: var(--background-modifier-border);
+  --table-header-background: rgba(var(--lan-h2-rgb), 0.13);
+  --table-header-background-hover: rgba(var(--lan-h2-rgb), 0.18);
+  --table-header-color: var(--h2-color);
+  --table-header-weight: 700;
+  --table-row-alt-background: var(--background-primary-alt);
+}
+
+/* ---------- 5. HEADINGS ----------------------------------------------
+   Every level differs by colour AND by size/shape, so the hierarchy does
+   not depend on colour vision. Space above is a transparent border, not a
+   margin, because margins make the editor's cursor land on wrong lines. */
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header {
+  border: 0 solid transparent;
+  border-top-width: 0.7em;
+  background-clip: padding-box;
+  text-align: var(--lan-heading-align);
+  text-wrap: balance;
+}
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6) { margin-block: 0.35em 0.45em; }
+
+.markdown-rendered h1,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1 {
+  text-align: var(--lan-h1-align);
+  padding: 0.3em 0.6em;
+  background-color: rgba(var(--lan-h1-rgb), 0.12);
+  box-shadow: inset 0 -3px 0 var(--h1-color);
+}
+.markdown-rendered h2,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 {
+  padding: 0.22em 0.6em;
+  background-color: rgba(var(--lan-h2-rgb), 0.11);
+  box-shadow: inset 5px 0 0 var(--h2-color);
+}
+.markdown-rendered h3,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3 {
+  padding: 0.05em 0.6em 0.12em;
+  box-shadow: inset 4px 0 0 var(--h3-color);
+}
+.markdown-rendered :is(h4, h5, h6),
+.markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) {
+  padding: 0 0 0.05em;
+}
+.markdown-rendered h4,
+.markdown-source-view.mod-cm6 .cm-line .cm-header-4:not(.cm-formatting) {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.28em;
+}
+.markdown-rendered h6,
+.markdown-source-view.mod-cm6 .cm-line .cm-header-6:not(.cm-formatting) {
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* A heading keeps its own colour even if it contains **bold**, *italic* or links */
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6) :is(strong, em, a),
+.markdown-source-view.mod-cm6 .HyperMD-header :is(.cm-strong, .cm-em, .cm-hmd-internal-link, .cm-link) {
+  color: inherit;
+}
+.markdown-source-view.mod-cm6 .HyperMD-header-1 :is(.cm-strong, .cm-em) { color: var(--h1-color); }
+.markdown-source-view.mod-cm6 .HyperMD-header-2 :is(.cm-strong, .cm-em) { color: var(--h2-color); }
+.markdown-source-view.mod-cm6 .HyperMD-header-3 :is(.cm-strong, .cm-em) { color: var(--h3-color); }
+.markdown-source-view.mod-cm6 .HyperMD-header-4 :is(.cm-strong, .cm-em) { color: var(--h4-color); }
+.markdown-source-view.mod-cm6 .HyperMD-header-5 :is(.cm-strong, .cm-em) { color: var(--h5-color); }
+.markdown-source-view.mod-cm6 .HyperMD-header-6 :is(.cm-strong, .cm-em) { color: var(--h6-color); }
+
+/* ---------- 6. BOLD AND ITALIC --------------------------------------- */
+.markdown-rendered strong,
+.markdown-source-view.mod-cm6 .cm-strong {
+  color: var(--bold-color);
+  font-weight: var(--bold-weight);
+}
+.markdown-rendered em,
+.markdown-source-view.mod-cm6 .cm-em {
+  color: var(--italic-color);
+  font-style: italic;
+}
+/* ***both***: bold colour with an italic-coloured underline */
+.markdown-rendered :is(em strong, strong em),
+.markdown-source-view.mod-cm6 .cm-strong.cm-em {
+  color: var(--bold-color);
+  text-decoration: underline;
+  text-decoration-color: var(--italic-color);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+.markdown-rendered mark,
+.markdown-source-view.mod-cm6 .cm-highlight {
+  background-color: var(--text-highlight-bg);
+  color: var(--text-normal);
+  border-radius: 3px;
+  padding: 0.05em 0.15em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ---------- 7. LINKS, LISTS, RULES ----------------------------------- */
+.markdown-rendered a, .markdown-source-view.mod-cm6 .cm-underline {
+  text-underline-offset: 0.18em;
+}
+.markdown-rendered li { padding-block: 0.12em; }
+.markdown-rendered ol > li::marker { color: var(--h2-color); font-weight: 700; }
+.markdown-rendered hr { margin-block: 1.6em; }
+
+/* ---------- 8. CODE -------------------------------------------------- */
+.markdown-rendered :not(pre) > code,
+.markdown-source-view.mod-cm6 .cm-inline-code:not(.cm-formatting) {
+  background-color: var(--code-background);
+  color: var(--code-normal);
+  border-radius: 4px;
+  padding: 0.1em 0.3em;
+}
+.markdown-rendered pre {
+  background-color: var(--code-background);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  line-height: 1.5;
+}
+.markdown-rendered pre > code { color: var(--text-normal); }
+/* Code comments are often the explanation: keep them legible, upright */
+.markdown-rendered .token.comment, .cm-s-obsidian .cm-comment.cm-hmd-codeblock { font-style: normal; }
+
+/* ---------- 9. CALLOUTS ---------------------------------------------- */
+/* Every callout, whatever its name or letter case, gets a tinted background.
+   The tint comes from --lan-cc, set below by this theme itself, so it never
+   depends on Obsidian's own per-type colours. Unknown types fall back to blue.
+   Existing callouts need no renaming. */
+.theme-dark  { --lan-quote-rgb: 165, 164, 158; }
+.theme-light { --lan-quote-rgb: 93, 92, 87; }
+
+.callout {
+  --lan-cc: var(--color-blue-rgb);
+  --callout-color: var(--lan-cc);
+  background-color: rgba(var(--lan-cc), var(--lan-callout-bg));
+  border: 0;
+  box-shadow: inset 4px 0 0 rgb(var(--lan-cc));
+}
+.callout .callout { background-color: rgba(var(--lan-cc), calc(var(--lan-callout-bg) + 0.03)); margin-block: 0.7em; }
+.callout-title, .callout-title-inner :is(strong, em) { color: rgb(var(--lan-cc)); }
+
+/* Built-in types and their aliases */
+.callout:is([data-callout="note" i], [data-callout="info" i], [data-callout="todo" i], [data-callout="def" i], [data-callout="definizione" i]) { --lan-cc: var(--color-blue-rgb); --callout-color: var(--lan-cc); }
+.callout:is([data-callout="abstract" i], [data-callout="summary" i], [data-callout="tldr" i], [data-callout="tip" i], [data-callout="hint" i], [data-callout="important" i], [data-callout="dim" i], [data-callout="dimostrazione" i]) { --lan-cc: var(--color-cyan-rgb); --callout-color: var(--lan-cc); }
+.callout:is([data-callout="success" i], [data-callout="check" i], [data-callout="done" i], [data-callout="solution" i]) { --lan-cc: var(--color-green-rgb); --callout-color: var(--lan-cc); }
+.callout:is([data-callout="question" i], [data-callout="help" i], [data-callout="faq" i], [data-callout="warning" i], [data-callout="caution" i], [data-callout="attention" i], [data-callout="esercizio" i]) { --lan-cc: var(--color-orange-rgb); --callout-color: var(--lan-cc); }
+.callout:is([data-callout="failure" i], [data-callout="fail" i], [data-callout="missing" i], [data-callout="danger" i], [data-callout="error" i], [data-callout="bug" i], [data-callout="teorema" i]) { --lan-cc: var(--color-red-rgb); --callout-color: var(--lan-cc); }
+.callout:is([data-callout="example" i], [data-callout="function" i]) { --lan-cc: var(--color-purple-rgb); --callout-color: var(--lan-cc); }
+.callout:is([data-callout="quote" i], [data-callout="cite" i]) { --lan-cc: var(--lan-quote-rgb); --callout-color: var(--lan-cc); }
+.callout[data-callout="esame" i] { --lan-cc: var(--color-pink-rgb); --callout-color: var(--lan-cc); }
+
+/* Icons for the types Obsidian has no style for */
+.callout[data-callout="function" i]  { --callout-icon: lucide-square-function; }
+.callout[data-callout="solution" i]  { --callout-icon: lucide-circle-check-big; }
+.callout:is([data-callout="def" i], [data-callout="definizione" i]) { --callout-icon: lucide-book-open; }
+.callout[data-callout="teorema" i]   { --callout-icon: lucide-landmark; }
+.callout:is([data-callout="dim" i], [data-callout="dimostrazione" i]) { --callout-icon: lucide-list-checks; }
+.callout[data-callout="esercizio" i] { --callout-icon: lucide-pencil; }
+.callout[data-callout="esame" i]     { --callout-icon: lucide-graduation-cap; }
+
+/* ---------- 10. TABLES, IMAGES, MATHS -------------------------------- */
+.markdown-rendered :is(th, td) { padding: 0.4em 0.75em; }
+.markdown-rendered th { background-color: var(--table-header-background); color: var(--table-header-color); }
+.markdown-rendered tbody tr:nth-child(even) > td { background-color: var(--table-row-alt-background); }
+
+.markdown-rendered img, .markdown-source-view.mod-cm6 .image-embed img { border-radius: 4px; }
+.theme-dark :is(.markdown-rendered, .markdown-source-view) img { filter: brightness(var(--lan-image-dim)); }
+.theme-dark :is(.markdown-rendered, .markdown-source-view) img:hover { filter: none; }
+
+/* Long formulas scroll instead of running off the page */
+.markdown-rendered mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding-block: 0.25em; }
+
+/* ---------- 11. EDITOR COMFORT --------------------------------------- */
+.markdown-source-view.mod-cm6 .cm-line.cm-active:not(.HyperMD-header, .HyperMD-codeblock) {
+  background-color: var(--lan-active-line);
+}
+.markdown-source-view.mod-cm6 .cm-formatting { opacity: 0.6; }
+.metadata-container { font-size: 0.85em; opacity: 0.85; }
+.metadata-container:is(:hover, :focus-within) { opacity: 1; }
+
+/* ---------- 12. OLD <span style="color"> TEXT ------------------------
+   Colours picked for one mode can vanish in the other. Same hue, but
+   lightened in dark mode and darkened in light mode. Notes unchanged. */
+.theme-dark span:is([style*="rgb(111, 31, 31)"], [style*="rgb(192, 0, 0)"], [style*="rgb(255, 0, 0)"]) { color: var(--color-red) !important; }
+.theme-dark span:is([style*="rgb(0, 112, 192)"], [style*="rgb(0, 32, 96)"]) { color: var(--color-blue) !important; }
+.theme-dark span[style*="rgb(112, 48, 160)"] { color: var(--color-purple) !important; }
+.theme-dark span[style*="color:rgb(0, 0, 0)"] { color: var(--text-normal) !important; }
+.theme-dark span[style*="rgb(0, 176, 80)"], .theme-light span:is([style*="rgb(0, 176, 80)"], [style*="rgb(146, 208, 80)"]) { color: var(--color-green) !important; }
+.theme-light span:is([style*="rgb(255, 255, 0)"], [style*="rgb(255, 192, 0)"]) { color: var(--color-yellow) !important; }
+.theme-light span[style*="rgb(255, 0, 0)"] { color: var(--color-red) !important; }
+.theme-light span[style*="rgb(0, 176, 240)"] { color: var(--color-blue) !important; }
+
+/* ---------- 13. PDF EXPORT ------------------------------------------- */
+@media print {
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .theme-light { --background-primary: #ffffff; }
+  .markdown-rendered :is(h1, h2, h3, h4, h5, h6) { break-after: avoid; }
+  .markdown-rendered :is(pre, tr, img, .callout-title) { break-inside: avoid; }
+}
